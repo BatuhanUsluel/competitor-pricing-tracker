@@ -6,6 +6,8 @@ Did Render get cheaper when it dropped seat fees? At 425 GB a month, a team of f
 
 Enter rates by hand and compare the cost for the same customers over time. The workbook and Python example both run offline.
 
+[How to monitor competitor pricing without false alerts](review.md) walks through five real alerts. One changed what buyers got. None justified a list price edit.
+
 ## Why one extra GB can change the answer
 
 [Render Professional](https://web.archive.org/web/20260422020006/https://render.com/pricing) cost $19 per member for up to ten members and included 500 GB. Go one GB over and you bought a [full 100 GB block for $15](https://web.archive.org/web/20260406123337/https://render.com/docs/outbound-bandwidth).
