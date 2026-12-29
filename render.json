@@ -1,0 +1,61 @@
+{
+  "service": "Render",
+  "unit": "Internet GB",
+  "review_percent": 10,
+  "terms": [
+    {
+      "as_of": "2026-04-22",
+      "checked_on": "2026-12-29",
+      "plan": "Professional",
+      "applies_to": "Existing Professional workspace",
+      "base_cents": 0,
+      "seat_cents": 1900,
+      "max_seats": 10,
+      "included": 500,
+      "block_units": 100,
+      "block_cents": 1500,
+      "source": "https://web.archive.org/web/20260422020006/https://render.com/pricing",
+      "usage_source": "https://web.archive.org/web/20260406123337/https://render.com/docs/outbound-bandwidth"
+    },
+    {
+      "as_of": "2026-08-01",
+      "checked_on": "2026-12-29",
+      "plan": "Pro",
+      "applies_to": "Professional workspace moving to Pro",
+      "base_cents": 2500,
+      "seat_cents": 0,
+      "max_seats": null,
+      "included": 25,
+      "block_units": 1,
+      "block_cents": 15,
+      "source": "https://render.com/blog/better-pricing-for-fast-growing-teams",
+      "usage_source": "https://render.com/docs/outbound-bandwidth"
+    }
+  ],
+  "profiles": [
+    {
+      "seats": 4,
+      "units": 425
+    },
+    {
+      "seats": 6,
+      "units": 425
+    },
+    {
+      "seats": 2,
+      "units": 125
+    },
+    {
+      "seats": 2,
+      "units": 25
+    },
+    {
+      "seats": 5,
+      "units": 500
+    },
+    {
+      "seats": 5,
+      "units": 501
+    }
+  ]
+}
