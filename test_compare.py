@@ -3,7 +3,9 @@
 import json
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
+from zipfile import ZipFile
 
 from compare import compare, load
 
@@ -114,3 +116,25 @@ class CostTests(unittest.TestCase):
             p.write_text(json.dumps(self.case), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "source"):
                 load(p)
+
+
+class WorkbookTests(unittest.TestCase):
+    def test_example_links_survive_text_extraction(self):
+        path = Path(__file__).with_name("competitor-pricing-tracker.xlsx")
+        with ZipFile(path) as book:
+            sheet = ET.fromstring(book.read("xl/worksheets/sheet2.xml"))
+            refs = ET.fromstring(book.read("xl/worksheets/_rels/sheet2.xml.rels"))
+            strings = ET.fromstring(book.read("xl/sharedStrings.xml"))
+
+        # Spreadsheet readers often return the cell text without the underlying link.
+        targets = {r.get("Id"): r.get("Target") for r in refs}
+        rel_id = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+        links = sheet.findall(".//{*}hyperlink")
+        expected = {t[key] for t in load()["terms"] for key in ("source", "usage_source")}
+        visible = {targets[link.get(rel_id)] for link in links}
+        self.assertLessEqual(expected, visible)
+        self.assertEqual(len(visible), 6)
+        for link in links:
+            cell = link.get("ref")
+            index = sheet.findtext(f".//{{*}}c[@r='{cell}']/{{*}}v")
+            self.assertEqual(strings[int(index)].findtext("{*}t"), targets[link.get(rel_id)], cell)

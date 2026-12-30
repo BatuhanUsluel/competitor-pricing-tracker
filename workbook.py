@@ -107,7 +107,7 @@ def price_sheet(book, data):
     ws.merge_range("I2:K2", data["service"], style(book, **entry, font_size=15))
     ws.merge_range(
         "B3:K3",
-        "Compare monthly costs in USD for the same seats and usage. Edit the blue cells. See the Sources tab for scope.",
+        "Compare monthly costs in USD at the same usage and seat count. Edit blue cells. See Sources for scope.",
         lead,
     )
     for r in (4, 7, 17, 29):
@@ -227,12 +227,12 @@ def price_sheet(book, data):
     shade("G9:I16", '=AND($I9="Review",$G9<0)', TEAL, PALE)
     shade("I9:I16", '=OR($I9="Check input",$I9="Check rate",$I9="Seat limit")', RED, "#FFEBDA")
     ws.merge_range("B18:F18", "Price history", sub)
-    ws.merge_range("G18:K18", "Use monthly terms. Add the date and link on Sources.", lead)
+    ws.merge_range("G18:K18", "Enter monthly rates. Cite them on Sources.", lead)
     ws.write_string("J5", "Unit", control)
     ws.write_string("K5", data["unit"], text)
     ws.merge_range(
         "B19:K19",
-        "Enter zeros where applicable. Each block starts after the included units, e.g. $15 per block of 100 GB, or $0.15 for 1 GB.",
+        "Enter 0 for free. Above the allowance, enter the price per block, such as $15 for 100 GB or $0.15 for 1 GB.",
         lead,
     )
     for j, col in enumerate(
@@ -299,23 +299,23 @@ def price_sheet(book, data):
     shade("K21:K28", '=OR($K21="Check",$K21="Add source")', RED, "#FFEBDA")
     ws.merge_range(
         "B30:K30",
-        "For per-unit pricing, enter 1 unit per block. Leave Max seats blank for unlimited seats, and $ / block blank for an unknown rate.",
+        "For per-unit pricing, enter 1 unit per block. Blank Max seats means unlimited. Blank $ / block means unknown.",
         label,
     )
     ws.merge_range(
         "B31:K31",
-        "Totals include the base fee, all seats and usage fees. Any part of an extra block costs the full price of that block.",
+        "Totals include the base fee, seats and extra usage. The sheet rounds extra usage up to a whole block.",
         lead,
     )
     ws.merge_range(
         "B32:K32",
-        "Review uses the exact change before rounding the percentage. Going from free to paid always triggers review.",
+        "Review uses the unrounded percentage. Going from free to paid always triggers review.",
         lead,
     )
 
 
 def source_sheet(book, data):
-    ws = page(book, "Sources", [12, 36, 171, 112, 338, 344, 12], "G", 24)
+    ws = page(book, "Sources", [12, 36, 179, 114, 472, 354, 12], "G", 27)
     title = style(book, font_name="Times New Roman", font_size=27)
     sub = style(book, font_name="Times New Roman", font_size=18)
     detail = style(book, font_color=SOFT, text_wrap=True)
@@ -328,27 +328,30 @@ def source_sheet(book, data):
     number = style(book, **divider, font_size=10, font_color=SOFT, align="center")
     fixed = style(book, font_size=10, font_color=BLUE, underline=1)
     ws.set_row(1, 36)
-    ws.merge_range("B2:H2", "Worked example · Render in 2026", title)
+    ws.merge_range("B2:F2", "Worked example · Render in 2026", title)
     story = [
-        "The new plan removed seat fees and cut included traffic. At 425 GB a month, four members pay $9 more and six save $29. With five members, even one extra GB can flip the result.",
-        "At 500 GB the old plan cost five members $95. At 501 GB it cost $110 because the first extra GB bought a block of 100. Pro charges by the GB, so the same increase takes the subtotal from $96.25 to $96.40.",
-        "Compare full months on either side of the switch. Count only workspace fees and public internet traffic, with no discounts. Exclude compute, build minutes, domains, tax and all other charges.",
+        "At 425 GB, Pro costs $85 a month ($25 plus $60 in traffic). That’s $9 more for four members and $29 less for six.",
+        "For five members, going from 500 to 501 GB adds $15 on Professional (a full 100 GB block) and $0.15 on Pro.",
+        "We count plan fees and public internet traffic for a full month on an active workspace with payment set up.",
+        "We omit compute, builds, domains, tax and discounts. Included build minutes changed from 500 per member to 1,000 per workspace.",
     ]
-    for i, t in enumerate(story, 3):
-        ws.set_row(i - 1, 35)
-        ws.merge_range(f"B{i}:F{i}", t, lead if i == 3 else detail)
-    ws.set_row(5, 25)
-    ws.merge_range("B6:D6", "Render references", top)
-    ws.write_url("E6", data["terms"][0]["usage_source"], fixed, "Old 100 GB blocks (archived)")
-    ws.write_url("F6", data["terms"][1]["usage_source"], fixed, "How Render charges for outbound traffic")
+    for i, line in enumerate(story, 3):
+        ws.set_row(i - 1, 30 if i < 6 else 35)
+        ws.merge_range(f"B{i}:F{i}", line, lead if i == 3 else detail)
     ws.set_row(6, 9)
-    ws.merge_range("B8:F8", "Keep the evidence with each offer", sub)
+    ws.merge_range("B8:D8", "Evidence for your offers", sub)
     ws.merge_range(
-        "B9:F9",
-        "Use the same offer numbers as on Compare. Record who qualifies, the date you checked and the HTTPS link to the terms.",
+        "E8:F8",
+        "Save a copy per competitor. Replace the samples. Give each new offer the next unused number.",
         detail,
     )
-    for i, text in enumerate(("#", "Applies to", "Checked", "Source", "What the evidence says"), 1):
+    ws.set_row(8, 32)
+    ws.merge_range(
+        "B9:F9",
+        "Match offer numbers on both sheets. Enter the date checked here. On Compare, enter when rates apply and set Earlier and Later.",
+        detail,
+    )
+    for i, text in enumerate(("#", "Applies to", "Checked", "Source (HTTPS)", "What the evidence says"), 1):
         ws.write(9, i, text, top)
     notes = [
         "$19 per seat for up to 10 members. After 500 GB, each additional 100 GB block cost $15.",
@@ -364,31 +367,32 @@ def source_sheet(book, data):
         ws.write(f"E{r}", item.get("source"), source)
         ws.write(f"F{r}", notes[i] if item else None, source)
     ws.set_row(18, 8)
-    ws.merge_range("B20:F20", "Follow the next change", sub)
-    for n, line in enumerate(
-        [
-            "For another competitor, save a copy and replace the blue inputs on both sheets. Keep the same sample customers when comparing offers. The Render example above stays here for reference.",
-            "Add a row when a fee, allowance or billing block changes. Record the terms for that customer. On Compare, choose the two rows you want to compare. A blank source still allows a hypothetical calculation.",
-            "Check terms outside the calculation. For example, Professional included 500 build minutes per member. Pro includes 1,000 per workspace. The domain allowance also changed.",
-        ],
-        21,
-    ):
-        ws.set_row(n - 1, 33)
-        ws.merge_range(f"B{n}:F{n}", line, detail)
+    ws.merge_range("B20:D20", "Render example sources", sub)
     ws.merge_range(
-        "B24:D24",
-        "Clear Signal    /    Example checked 29 Dec 2026",
-        style(book, font_size=10, font_color=TEAL),
+        "E20:F20", "Clear Signal    /    Checked 29 Dec 2026", style(book, font_size=10, font_color=SOFT, align="right")
     )
-    ws.write_url(
-        "E24",
-        "https://web.archive.org/web/20260723174008/https://render.com/docs/new-workspace-plans",
-        fixed,
-        "Migration table (archived)",
-    )
-    ws.write_url(
-        "F24", "https://tryclearsignal.ai/agents", fixed, "Watch a public price change with your agent"
-    )
+    old, new = data["terms"]
+    archive = "https://web.archive.org/web/20260723174008/https://render.com/docs/new-workspace-plans"
+    links = [
+        ("Professional on 22 Apr 2026 (archived)", old["source"]),
+        ("Professional traffic blocks (archived)", old["usage_source"]),
+        ("Pro on 1 Aug 2026", new["source"]),
+        ("Pro traffic rates", new["usage_source"]),
+        ("Build minutes and domains (archived)", archive),
+    ]
+    label = style(book, font_size=10, font_color=SOFT)
+
+    def reference(row, name, url):
+        # An agent reading only cell values still needs the destination.
+        ws.set_row(row - 1, 18)
+        ws.merge_range(f"B{row}:D{row}", name, label)
+        ws.merge_range(f"E{row}:F{row}", "", fixed)
+        ws.write_url(f"E{row}", url, fixed)
+
+    for row, (name, url) in enumerate(links, 21):
+        reference(row, name, url)
+    ws.set_row(25, 10)
+    reference(27, "Watch a price change with your agent", "https://tryclearsignal.ai/agents")
 
 
 def build(path):
