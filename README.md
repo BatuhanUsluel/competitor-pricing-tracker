@@ -1,6 +1,6 @@
 # SaaS competitor pricing tracker
 
-[Download the Excel template](https://raw.githubusercontent.com/BatuhanUsluel/competitor-pricing-tracker/main/competitor-pricing-tracker.xlsx) · [Use JSON and Python](#compare-offers-in-an-agent)
+[Download the Excel template](https://raw.githubusercontent.com/tryclearsignal/competitor-pricing-tracker/main/competitor-pricing-tracker.xlsx) · [Use JSON and Python](#compare-offers-in-an-agent)
 
 Did Render get cheaper when it dropped seat fees? At 425 GB a month, a team of four **pays $9 more** for its workspace and traffic. A team of six **saves $29**.
 
@@ -12,7 +12,7 @@ Enter rates by hand and compare the cost for the same customers over time. The w
 
 ## What do four more seats cost on Render and Railway?
 
-**$0 on either existing Pro workspace**, at the same usage. If you’re moving up from Hobby, use the [team access calculator for Excel](https://raw.githubusercontent.com/BatuhanUsluel/competitor-pricing-tracker/main/team-access.xlsx). Enter your own numbers in the two blue cells. The file works offline. Avoid copying flags or dates into the inputs. Some importers treat these as numbers.
+**$0 on either existing Pro workspace**, at the same usage. If you’re moving up from Hobby, use the [team access calculator for Excel](https://raw.githubusercontent.com/tryclearsignal/competitor-pricing-tracker/main/team-access.xlsx). Enter your own numbers in the two blue cells. The file works offline. Avoid copying flags or dates into the inputs. Some importers treat these as numbers.
 
 As of December 30, 2026 the two comparison pages each suggest the other company charges for seats.
 
