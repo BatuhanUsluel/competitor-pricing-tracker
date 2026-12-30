@@ -79,7 +79,7 @@ def build(path):
         ], 12):
             c = f"C{row}"
             precision = f"INT({c})" if row == 12 else f"ROUND({c},2)"
-            valid = f"IFERROR(AND(ISNUMBER({c}),NOT(ISLOGICAL({c})),{c}>=0,{c}<=1000000,{c}={precision}),FALSE)"
+            valid = f"IFERROR(AND(ISNUMBER({c}),TYPE({c})=1,{c}>=0,{c}<=1000000,{c}={precision}),FALSE)"
             for col, formula, fmt, cache in [
                 ("E", hobby, total, past),
                 ("F", pro, total, future),
