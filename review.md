@@ -45,11 +45,47 @@ Which Intercom plan should you recommend if a buyer needs single sign-on? The [D
 
 Correct those two cells if needed. The evidence predates this week and doesn’t establish the exact rollout date.
 
+## Weekly competitor pricing summary
+
+What sentence should Sales stop using? Start there. Keep the proof in the same document you’ll open next week.
+
+### An old link with new advice
+
+Microsoft edited a January announcement about Power Apps per app. The opening sentence still said new customers couldn’t buy it. Farther down, Microsoft clarified an exception for its Cloud Solution Provider (CSP) channel.
+
+| Evidence | Who the paragraph covers | What they can do |
+| --- | --- | --- |
+| [February 14 copy, in Jukka Niiranen’s comparison](https://licensing.guide/csp-exception-for-power-apps-per-app-eos/) | “Existing CSP customers” | “use and renew” |
+| [Microsoft’s clarification dated March 6](https://www.microsoft.com/en-us/licensing/news/power-app-per-app-end-of-sale) | “Existing and new CSP customers” | “purchase, use, and renew” |
+
+[Niiranen revised his January advice on March 17](https://licensing.guide/what-should-power-apps-per-app-customers-do-now/). Microsoft says it never intended to withdraw the license from this channel. March 6 is the date of the clarification.
+
+**What we’d send on March 26**
+
+> Remove “new customers can’t buy Power Apps per app” from our comparison. New buyers qualify through a CSP partner. [Microsoft says the license fell off partner price lists by mistake](https://learn.microsoft.com/en-us/partner-center/announcements/2026-march#power-apps-per-app-sku-returning-to-csp-price-list-in-early-april). Check with the reseller before quoting a start date.
+
+**What to hold.** Microsoft expected the listing back in early April. Keep availability unconfirmed until the reseller reports back. Leave the price alone.
+
+**April 21 follow-up.** [Pax8 confirmed availability in its Asia Pacific update](https://www.pax8.com/blog/pax8-and-microsoft-updates-for-april-2026-apac/). Update that entry. Other resellers still need checking.
+
+### Reuse this for each claim
+
+```text
+Replace “[old line]” with “[what Sales can say]” for [buyer and channel].
+Link to [source]. Confirm [open question] before quoting [price or date].
+
+Before   [date seen, link, exact words including exceptions]
+Now      [date seen, link, exact words including exceptions]
+Impact   [same usage, old bill → new bill, or what the buyer gets]
+Timing   [effective date, expected availability, confirmation if any]
+Shared   [who saw which wording and when, or draft only]
+Next     [source and date to recheck]
+```
+
 ## Next week’s check
 
-1. Save a dated copy of each row with its source, plan name, region, currency, billing term, eligibility, unit and allowance.
-2. Compare the same buyer’s terms across pricing pages, plan tables and release notes. Count a smaller allowance at the same price. If labels vanish or a page fails, keep the old row and flag it for review.
-3. Verify the change against a dated announcement or two dated copies for the same buyer. Record the effective date separately. Fill old gaps quietly.
-4. Record which change you sent. Skip repeat links. Recheck scheduled changes when due and send a correction if a vendor reverses course.
+1. Reopen sources behind claims you’ve shared, even if the URL hasn’t changed. Save the shortest quote that proves each claim, including exceptions. Use **What the evidence says** on the workbook’s Sources sheet.
+2. Compare the same plan, region, currency, billing period and usage. Check dated announcements or compare two dated copies. A missing price means you need to check again.
+3. Skip repeat announcements. If advice changed, compare what the rep actually sent with the terms on that date. If either is missing, say which one you can’t verify.
 
 [Calculate the difference on a customer’s bill](README.md#track-the-next-pricing-change) · [Give the next check to an agent](README.md#compare-offers-in-an-agent)
