@@ -1,0 +1,44 @@
+{
+  "as_checked": "2026-12-30",
+  "scope": "USD cents for one full month at listed self-service rates. No tax, trial credits, discounts or other charges. Render compute is fixed and excluded.",
+  "cases": [
+    {
+      "provider": "Render",
+      "question": "How much more per month to go from two to six members on Pro, or move from Hobby to Pro for team access? Hold public outbound traffic at 25 GB with a payment method on file.",
+      "sources": [
+        "https://render.com/docs/platform-features-by-plan",
+        "https://render.com/articles/render-hobby-vs-pro-vs-scale",
+        "https://render.com/docs/outbound-bandwidth"
+      ],
+      "comparison_to_check": "https://docs.railway.com/platform/compare-to-render",
+      "input": {
+        "public_egress_gb": 25
+      },
+      "expected": {
+        "hobby_cents": 300,
+        "pro_cents": 2500,
+        "added_seat_cost_pro_2_to_6_cents": 0,
+        "hobby_to_pro_change_cents": 2200
+      }
+    },
+    {
+      "provider": "Railway",
+      "question": "How much more per month to go from two to six members on Pro, or move from Hobby to Pro for team access? Hold eligible resource usage at $15 before included credits.",
+      "sources": [
+        "https://railway.com/pricing",
+        "https://docs.railway.com/pricing/understanding-your-bill",
+        "https://docs.railway.com/projects/workspaces"
+      ],
+      "comparison_to_check": "https://render.com/articles/render-vs-railway",
+      "input": {
+        "eligible_usage_cents": 1500
+      },
+      "expected": {
+        "hobby_cents": 1500,
+        "pro_cents": 2000,
+        "added_seat_cost_pro_2_to_6_cents": 0,
+        "hobby_to_pro_change_cents": 500
+      }
+    }
+  ]
+}

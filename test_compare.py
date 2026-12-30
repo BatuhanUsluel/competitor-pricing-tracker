@@ -119,6 +119,38 @@ class CostTests(unittest.TestCase):
 
 
 class WorkbookTests(unittest.TestCase):
+    def test_team_access_examples_match_the_download(self):
+        folder = Path(__file__).parent
+        data = json.loads((folder / "team-access.json").read_text(encoding="utf-8"))
+        with ZipFile(folder / "team-access.xlsx") as book:
+            sheet = ET.fromstring(book.read("xl/worksheets/sheet1.xml"))
+            refs = ET.fromstring(book.read("xl/worksheets/_rels/sheet1.xml.rels"))
+
+        def value(address):
+            return float(sheet.findtext(f".//{{*}}c[@r='{address}']/{{*}}v"))
+
+        self.assertEqual([c["provider"] for c in data["cases"]], ["Render", "Railway"])
+        gb = data["cases"][0]["input"]["public_egress_gb"]
+        usage = data["cases"][1]["input"]["eligible_usage_cents"]
+        self.assertEqual((value("C12"), round(value("C13") * 100)), (gb, usage))
+        costs = [
+            (15 * max(gb - 5, 0), 2500 + 15 * max(gb - 25, 0)),
+            (max(usage, 500), max(usage, 2000)),
+        ]
+        links = {r.get("Target") for r in refs}
+        for row, (case, (before, after)) in enumerate(zip(data["cases"], costs), 12):
+            self.assertLessEqual({*case["sources"], case["comparison_to_check"]}, links)
+            self.assertEqual(case["expected"], {
+                "hobby_cents": before,
+                "pro_cents": after,
+                "added_seat_cost_pro_2_to_6_cents": 0,
+                "hobby_to_pro_change_cents": after - before,
+            })
+            for col, cents in zip("EFG", (before, after, after - before)):
+                address = f"{col}{row}"
+                self.assertIsNotNone(sheet.find(f".//{{*}}c[@r='{address}']/{{*}}f"))
+                self.assertEqual(round(value(address) * 100), cents, address)
+
     def test_example_links_survive_text_extraction(self):
         path = Path(__file__).with_name("competitor-pricing-tracker.xlsx")
         with ZipFile(path) as book:
